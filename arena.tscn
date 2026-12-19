@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://2fruxgw7l0mw"]
+
+[ext_resource type="Script" uid="uid://8ucckyf46xnb" path="res://bot.gd" id="1_444vf"]
+[ext_resource type="Texture2D" uid="uid://dqasoncgkb7ae" path="res://icon.svg" id="1_ubfh8"]
+[ext_resource type="PackedScene" uid="uid://c108p312ebt8f" path="res://enemy.tscn" id="3_27ga2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0oeon"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_voe6n"]
+size = Vector2(1550, 19)
+
+[node name="Arena" type="Node2D" unique_id=902472343]
+
+[node name="bot" type="CharacterBody2D" parent="." unique_id=1661692183 groups=["player"]]
+position = Vector2(211, 293)
+motion_mode = 1
+script = ExtResource("1_444vf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bot" unique_id=1651446569]
+shape = SubResource("RectangleShape2D_0oeon")
+
+[node name="Sprite2D" type="Sprite2D" parent="bot" unique_id=778808809]
+texture = ExtResource("1_ubfh8")
+
+[node name="ColorRect" type="ColorRect" parent="bot" unique_id=1309440877]
+offset_left = 60.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.80538696, 2.1418184e-06, 9.62615e-07, 1)
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=1953449017]
+
+[node name="top wall" type="CollisionShape2D" parent="walls" unique_id=896744489]
+position = Vector2(575, -10.5)
+scale = Vector2(0.74, 1)
+shape = SubResource("RectangleShape2D_voe6n")
+
+[node name="left wall" type="CollisionShape2D" parent="walls" unique_id=19795701]
+position = Vector2(9, 222)
+rotation = 1.5707964
+scale = Vector2(0.7400001, 1)
+shape = SubResource("RectangleShape2D_voe6n")
+
+[node name="right wall" type="CollisionShape2D" parent="walls" unique_id=1769725369]
+position = Vector2(1139, 335)
+rotation = 1.5707964
+scale = Vector2(0.74, 1)
+shape = SubResource("RectangleShape2D_voe6n")
+
+[node name="bottom wall" type="CollisionShape2D" parent="walls" unique_id=1341714554]
+position = Vector2(575, 658)
+scale = Vector2(0.74, 1)
+shape = SubResource("RectangleShape2D_voe6n")
+
+[node name="enemy" parent="." unique_id=430315960 instance=ExtResource("3_27ga2")]
+position = Vector2(952, 283)
